@@ -10,3 +10,4 @@ finance.log
 dist/
 build/
 *.egg-info/
+data/processed_transactions.json
