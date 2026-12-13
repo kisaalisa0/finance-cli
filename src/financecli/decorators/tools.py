@@ -1,16 +1,17 @@
 import functools
 import logging
 import time
+from functools import wraps
 
 
 def log_calls(func):
-    """Записывает вызовы функции в журнал."""
-    @functools.wraps(func)
+    """Записывает подробную информацию о вызове функции."""
+    @wraps(func)
     def wrapper(*args, **kwargs):
-        logging.info("Вызвана функция %s", func.__name__)
+        logging.debug("Вызвана функция %s", func.__name__)
         return func(*args, **kwargs)
-
     return wrapper
+
 
 
 def count_calls(func):
