@@ -42,13 +42,6 @@ alisa-finance-cli/
 
 ## Установка
 
-Клонирование репозитория:
-
-```bash
-git clone <URL-ВАШЕГО-РЕПОЗИТОРИЯ>
-cd alisa-finance-cli
-```
-
 Создание виртуального окружения:
 
 ```powershell
@@ -173,6 +166,7 @@ python -m pytest -v
 Без подробного режима:
 
 .\.venv\Scripts\python.exe main.py --input data/transactions.json --mode analyze
+
 С подробным режимом:
 
 .\.venv\Scripts\python.exe main.py --input data/transactions.json --mode analyze --ver
@@ -207,3 +201,8 @@ python profile_project.py
 
 Приложение обрабатывает ошибки чтения файлов, некорректные данные и ошибки файловых операций. Для разных ситуаций предусмотрены коды завершения.
 
+Код	Ситуация
+0	Успешная работа  
+1	Ошибка файловой системы
+2	Файл не найден
+3	Некорректные данные
