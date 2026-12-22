@@ -1,4 +1,4 @@
-.venv/
+﻿.venv/
 venv/
 __pycache__/
 *.py[cod]
@@ -11,3 +11,4 @@ dist/
 build/
 *.egg-info/
 data/processed_transactions.json
+data/result.json

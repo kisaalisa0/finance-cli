@@ -23,23 +23,23 @@ def build_parser():
     )
 
     parser.add_argument(
-        "--input",
+        "-i", "--input",
         required=True,
         help="Путь к исходному JSON или CSV файлу",
     )
     parser.add_argument(
-        "--output",
+        "-o", "--output",
         default="data/processed_transactions.json",
         help="Путь для сохранения результата",
     )
     parser.add_argument(
-        "--mode",
+        "-m", "--mode",
         required=True,
         choices=["process", "analyze", "stats"],
         help="Режим работы программы",
     )
     parser.add_argument(
-        "--verbose",
+        "-v", "--verbose",
         action="store_true",
         help="Включить подробное логирование",
     )
@@ -49,8 +49,13 @@ def build_parser():
         type=float,
         help="Минимальная сумма операции",
     )
-    parser.add_argument("--start-date", help="Начальная дата YYYY-MM-DD")
-    parser.add_argument("--end-date", help="Конечная дата YYYY-MM-DD")
+    parser.add_argument("--start", "--start-date",
+                        dest="start_date",
+                        help="Начальная дата YYYY-MM-DD")
+
+    parser.add_argument("--end", "--end-date",
+                        dest="end_date",
+                        help="Конечная дата YYYY-MM-DD")
 
     return parser
 

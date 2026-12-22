@@ -1,4 +1,4 @@
-# Personal Finance Tracker — alisa-finance-cli
+# Personal Finance Tracker — finance-cli
 
 Консольное приложение на Python для учёта и анализа личных финансов. Программа позволяет загружать финансовые операции из JSON и CSV, фильтровать их по заданным параметрам, рассчитывать основные финансовые показатели и сохранять результаты обработки.
 
@@ -62,29 +62,36 @@
 
 ```text
 alisa-finance-cli/
-│
-├── main.py
-├── profile_project.py
 ├── README.md
 ├── REPORT.md
 ├── requirements.txt
-│
+├── .gitignore
+├── main.py
+├── profile_project.py
 ├── data/
 │   ├── transactions.json
-│   └── app.log
-│
+│   ├── transactions.csv
+│   └── processed_transactions.json
 ├── src/
 │   └── financecli/
 │       ├── __init__.py
 │       ├── logger.py
-│       ├── factories/
-│       ├── decorators/
 │       ├── analyzers/
+│       │   ├── __init__.py
+│       │   └── analyzer.py
+│       ├── decorators/
+│       │   ├── __init__.py
+│       │   └── tools.py
+│       ├── factories/
+│       │   ├── __init__.py
+│       │   └── transformers.py
 │       └── pipeline/
-│
+│           ├── __init__.py
+│           └── processor.py
 └── tests/
-    ├── test_factories.py
+    ├── __init__.py
     ├── test_analyzers.py
+    ├── test_factories.py
     └── test_pipeline.py
 ```
 
@@ -230,22 +237,18 @@ python main.py --input data/transactions.json --mode analyze --verbose
 ```json
 [
     {
-        "amount": 1800,
-        "category": "Зарплата",
-        "date": "2026-12-01",
+        "amount": 50000.0,
+        "category": "зарплата",
+        "date": "2026-11-05",
         "type": "income"
     },
     {
-        "amount": 250,
-        "category": "Еда",
-        "date": "2026-12-02",
+        "amount": 15000.0,
+        "category": "аренда",
+        "date": "2026-11-06",
         "type": "expense"
     },
-    {
-        "amount": 120,
-        "category": "Транспорт",
-        "date": "2026-12-03",
-        "type": "expense"
+
     }
 ]
 ```
